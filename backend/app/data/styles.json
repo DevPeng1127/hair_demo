@@ -1,0 +1,62 @@
+[
+    {
+        "style_id": "bob_blunt_01",
+        "name_ko": "태슬컷",
+        "description": "턱선에 맞춘 일자 단발로, 시크하고 도시적인 느낌을 줍니다.",
+        "compose_prompt": "a photo of a person with a sleek, blunt-cut bob hairstyle that ends sharply at the chin"
+    },
+    {
+        "style_id": "hush_cut_01",
+        "name_ko": "허쉬컷",
+        "description": "가벼운 질감의 레이어드 컷으로, 자유분방하고 스타일리시한 분위기를 연출합니다.",
+        "compose_prompt": "a photo of a person with a heavily layered shag hairstyle, often called a 'hush cut', with a soft, feathery texture"
+    },
+    {
+        "style_id": "long_layered_01",
+        "name_ko": "롱 레이어드컷",
+        "description": "긴 머리에 층을 내어 볼륨감과 움직임을 더한 스타일입니다.",
+        "compose_prompt": "a photo of a person with long, flowing hair styled in multiple layers to create volume and movement"
+    },
+    {
+        "style_id": "short_pixie_01",
+        "name_ko": "픽시컷",
+        "description": "짧고 스포티한 스타일로, 얼굴 라인을 강조하여 개성을 표현하기 좋습니다.",
+        "compose_prompt": "a photo of a person with a very short pixie cut, with choppy, textured layers"
+    },
+    {
+        "style_id": "medium_wave_01",
+        "name_ko": "미디움 웨이브펌",
+        "description": "어깨 기장의 머리에 자연스러운 웨이브를 넣어 우아하고 여성스러운 느낌을 줍니다.",
+        "compose_prompt": "a photo of a person with shoulder-length hair styled with soft, natural-looking waves"
+    },
+    {
+        "style_id": "see_through_bang_01",
+        "name_ko": "시스루뱅",
+        "description": "이마가 살짝 비치는 가벼운 앞머리로, 청순하고 어려 보이는 효과가 있습니다.",
+        "compose_prompt": "a photo of a person with wispy, see-through bangs that show a bit of the forehead"
+    },
+    {
+        "style_id": "two_block_01",
+        "name_ko": "투블럭컷",
+        "description": "옆머리와 뒷머리를 짧게 자르고 윗머리는 길게 남겨두는 남성적인 스타일입니다.",
+        "compose_prompt": "a photo of a person with a two-block haircut, where the sides and back are short while the hair on top is left longer"
+    },
+    {
+        "style_id": "long_straight_01",
+        "name_ko": "긴 생머리",
+        "description": "찰랑이는 긴 생머리는 청순함의 대명사입니다.",
+        "compose_prompt": "a photo of a person with very long, straight, and sleek hair"
+    },
+    {
+        "style_id": "short_perm_01",
+        "name_ko": "숏컷 웨이브펌",
+        "description": "짧은 머리에 웨이브를 추가하여 귀엽고 발랄한 이미지를 연출합니다.",
+        "compose_prompt": "a photo of a person with a short haircut styled with playful, curly waves"
+    },
+    {
+        "style_id": "ponytail_high_01",
+        "name_ko": "하이 포니테일",
+        "description": "머리를 높게 묶어 경쾌하고 스포티한 느낌을 주는 스타일입니다.",
+        "compose_prompt": "a photo of a person with their hair tied up in a high, sleek ponytail"
+    }
+]
