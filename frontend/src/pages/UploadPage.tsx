@@ -8,15 +8,24 @@ import './UploadPage.css';
 interface Style {
     style_id: string;
     name_ko: string;
+    category?: string; // Added category field
     description: string;
     compose_prompt: string;
 }
 
 interface Consultation {
     recommended_style_id: string;
-    recommended_style_name: string; // Added field
+    recommended_style_name: string;
     consultation_text: string;
 }
+
+const CATEGORIES = [
+    { id: 'all', label: '전체' },
+    { id: 'short', label: '숏' },
+    { id: 'medium', label: '단발/미디움' },
+    { id: 'long', label: '롱' },
+    { id: 'color', label: '염색' },
+];
 
 export const UploadPage: React.FC = () => {
     // Component State
@@ -30,6 +39,7 @@ export const UploadPage: React.FC = () => {
     const [styles, setStyles] = useState<Style[]>([]);
     const [consultation, setConsultation] = useState<Consultation | null>(null);
     const [selectedStyleId, setSelectedStyleId] = useState<string | null>(null);
+    const [activeTab, setActiveTab] = useState<string>('all'); // Tab state
     const [isDemoMode, setIsDemoMode] = useState(false);
 
     // Fetch styles on component mount
@@ -85,6 +95,13 @@ export const UploadPage: React.FC = () => {
             const response = await consultStyle(imageId);
             setConsultation(response.data);
             setSelectedStyleId(response.data.recommended_style_id);
+            
+            // Auto-switch tab to the recommended style's category
+            const recommendedStyle = styles.find(s => s.style_id === response.data.recommended_style_id);
+            if (recommendedStyle && recommendedStyle.category) {
+                setActiveTab(recommendedStyle.category);
+            }
+
             if (response.data.consultation_text.includes("AI is not configured")) {
                 setIsDemoMode(true);
             }
@@ -114,9 +131,15 @@ export const UploadPage: React.FC = () => {
         }
     };
 
+    // Filter styles based on active tab
+    const filteredStyles = activeTab === 'all' 
+        ? styles 
+        : styles.filter(style => style.category === activeTab);
+
     // Derived State
-    const originalImageUrl = imageId ? `http://localhost:8000/api/image/original/${imageId}` : '';
-    const resultImageUrl = resultId ? `http://localhost:8000/api/image/result/${resultId}` : '';
+    // Use relative paths so the proxy handles the host/port correctly
+    const originalImageUrl = imageId ? `/api/image/original/${imageId}` : '';
+    const resultImageUrl = resultId ? `/api/image/result/${resultId}` : '';
 
     return (
         <div className="container">
@@ -127,19 +150,25 @@ export const UploadPage: React.FC = () => {
             <div className="card">
                 <h2>1. 이미지 업로드</h2>
                 <ImageUploader onImageUpload={handleImageSelected} />
-                <button onClick={handleUpload} disabled={!selectedFile || isLoading}>
-                    {isLoading ? '업로드 중...' : '이미지 업로드'}
-                </button>
+                <div className="button-container">
+                    <button onClick={handleUpload} disabled={!selectedFile || isLoading}>
+                        {isLoading ? '업로드 중...' : '이미지 업로드'}
+                    </button>
+                </div>
             </div>
 
             {/* 2. Consult */}
             {imageId && (
                 <div className="card">
                     <h2>2. AI 컨설팅</h2>
-                    <img src={originalImageUrl} alt="Original" className="preview-image" />
-                    <button onClick={handleConsult} disabled={isLoading || !!consultation}>
-                        {isLoading ? '컨설팅 중...' : 'AI 컨설팅 요청'}
-                    </button>
+                    <div className="image-preview-container">
+                        <img src={originalImageUrl} alt="Original" className="preview-image" />
+                    </div>
+                    <div className="button-container">
+                        <button onClick={handleConsult} disabled={isLoading || !!consultation}>
+                            {isLoading ? '컨설팅 중...' : 'AI 컨설팅 요청'}
+                        </button>
+                    </div>
                 </div>
             )}
 
@@ -154,8 +183,21 @@ export const UploadPage: React.FC = () => {
                         </div>
                     </div>
                     
+                    {/* Category Tabs */}
+                    <div className="tabs">
+                        {CATEGORIES.map(cat => (
+                            <button
+                                key={cat.id}
+                                className={`tab-button ${activeTab === cat.id ? 'active' : ''}`}
+                                onClick={() => setActiveTab(cat.id)}
+                            >
+                                {cat.label}
+                            </button>
+                        ))}
+                    </div>
+
                     <div className="style-selector">
-                        {styles.map(style => (
+                        {filteredStyles.map(style => (
                             <div
                                 key={style.style_id}
                                 className={`style-card ${selectedStyleId === style.style_id ? 'selected' : ''} ${consultation.recommended_style_id === style.style_id ? 'recommended' : ''}`}
@@ -167,9 +209,11 @@ export const UploadPage: React.FC = () => {
                         ))}
                     </div>
 
-                    <button onClick={handleGenerate} disabled={!selectedStyleId || isGenerating}>
-                        {isGenerating ? '생성 중...' : '최종 이미지 생성'}
-                    </button>
+                    <div className="button-container">
+                        <button onClick={handleGenerate} disabled={!selectedStyleId || isGenerating}>
+                            {isGenerating ? '생성 중...' : '최종 이미지 생성'}
+                        </button>
+                    </div>
                 </div>
             )}
             

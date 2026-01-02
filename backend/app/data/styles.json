@@ -1,62 +1,135 @@
 [
     {
+        "style_id": "short_pixie_01",
+        "name_ko": "픽시컷",
+        "category": "short",
+        "description": "짧고 스포티한 스타일로, 얼굴 라인을 강조하여 개성을 표현하기 좋습니다.",
+        "compose_prompt": "a photo of a person with a very short pixie cut, with choppy, textured layers"
+    },
+    {
+        "style_id": "two_block_01",
+        "name_ko": "투블럭컷",
+        "category": "short",
+        "description": "옆머리와 뒷머리를 짧게 자르고 윗머리는 길게 남겨두는 깔끔한 스타일입니다.",
+        "compose_prompt": "a photo of a person with a two-block haircut, where the sides and back are short while the hair on top is left longer"
+    },
+    {
+        "style_id": "short_perm_01",
+        "name_ko": "숏컷 웨이브",
+        "category": "short",
+        "description": "짧은 머리에 웨이브를 추가하여 귀엽고 발랄한 이미지를 연출합니다.",
+        "compose_prompt": "a photo of a person with a short haircut styled with playful, curly waves"
+    },
+    {
+        "style_id": "ivy_league_01",
+        "name_ko": "아이비리그컷",
+        "category": "short",
+        "description": "짧고 단정한 남성 스타일로, 앞머리를 위로 올려 이마를 드러냅니다.",
+        "compose_prompt": "a photo of a person with an Ivy League haircut, short sides and short top with the front hair styled upwards"
+    },
+    {
+        "style_id": "leaf_cut_01",
+        "name_ko": "리프컷",
+        "category": "short",
+        "description": "나뭇잎처럼 흐르는 앞머리 라인이 특징인 세련된 숏 스타일입니다.",
+        "compose_prompt": "a photo of a person with a leaf cut hairstyle, featuring flowing bangs that resemble the shape of a leaf, slightly covering the ears"
+    },
+    {
         "style_id": "bob_blunt_01",
         "name_ko": "태슬컷",
+        "category": "medium",
         "description": "턱선에 맞춘 일자 단발로, 시크하고 도시적인 느낌을 줍니다.",
         "compose_prompt": "a photo of a person with a sleek, blunt-cut bob hairstyle that ends sharply at the chin"
     },
     {
         "style_id": "hush_cut_01",
         "name_ko": "허쉬컷",
+        "category": "medium",
         "description": "가벼운 질감의 레이어드 컷으로, 자유분방하고 스타일리시한 분위기를 연출합니다.",
         "compose_prompt": "a photo of a person with a heavily layered shag hairstyle, often called a 'hush cut', with a soft, feathery texture"
     },
     {
-        "style_id": "long_layered_01",
-        "name_ko": "롱 레이어드컷",
-        "description": "긴 머리에 층을 내어 볼륨감과 움직임을 더한 스타일입니다.",
-        "compose_prompt": "a photo of a person with long, flowing hair styled in multiple layers to create volume and movement"
-    },
-    {
-        "style_id": "short_pixie_01",
-        "name_ko": "픽시컷",
-        "description": "짧고 스포티한 스타일로, 얼굴 라인을 강조하여 개성을 표현하기 좋습니다.",
-        "compose_prompt": "a photo of a person with a very short pixie cut, with choppy, textured layers"
-    },
-    {
         "style_id": "medium_wave_01",
-        "name_ko": "미디움 웨이브펌",
+        "name_ko": "미디움 웨이브",
+        "category": "medium",
         "description": "어깨 기장의 머리에 자연스러운 웨이브를 넣어 우아하고 여성스러운 느낌을 줍니다.",
         "compose_prompt": "a photo of a person with shoulder-length hair styled with soft, natural-looking waves"
     },
     {
-        "style_id": "see_through_bang_01",
-        "name_ko": "시스루뱅",
-        "description": "이마가 살짝 비치는 가벼운 앞머리로, 청순하고 어려 보이는 효과가 있습니다.",
-        "compose_prompt": "a photo of a person with wispy, see-through bangs that show a bit of the forehead"
+        "style_id": "build_perm_01",
+        "name_ko": "빌드펌",
+        "category": "medium",
+        "description": "C컬과 S컬이 섞여 풍성하고 세련된 볼륨감을 주는 중단발 스타일입니다.",
+        "compose_prompt": "a photo of a person with a medium-length hairstyle featuring a mix of C-curl and S-curl perms, creating a voluminous and elegant look"
     },
     {
-        "style_id": "two_block_01",
-        "name_ko": "투블럭컷",
-        "description": "옆머리와 뒷머리를 짧게 자르고 윗머리는 길게 남겨두는 남성적인 스타일입니다.",
-        "compose_prompt": "a photo of a person with a two-block haircut, where the sides and back are short while the hair on top is left longer"
+        "style_id": "see_through_bang_01",
+        "name_ko": "시스루뱅 단발",
+        "category": "medium",
+        "description": "이마가 살짝 비치는 가벼운 앞머리를 매칭한 단발 스타일입니다.",
+        "compose_prompt": "a photo of a person with a bob hairstyle and wispy, see-through bangs that show a bit of the forehead"
+    },
+    {
+        "style_id": "long_layered_01",
+        "name_ko": "롱 레이어드컷",
+        "category": "long",
+        "description": "긴 머리에 층을 내어 볼륨감과 움직임을 더한 스타일입니다.",
+        "compose_prompt": "a photo of a person with long, flowing hair styled in multiple layers to create volume and movement"
     },
     {
         "style_id": "long_straight_01",
         "name_ko": "긴 생머리",
+        "category": "long",
         "description": "찰랑이는 긴 생머리는 청순함의 대명사입니다.",
         "compose_prompt": "a photo of a person with very long, straight, and sleek hair"
     },
     {
-        "style_id": "short_perm_01",
-        "name_ko": "숏컷 웨이브펌",
-        "description": "짧은 머리에 웨이브를 추가하여 귀엽고 발랄한 이미지를 연출합니다.",
-        "compose_prompt": "a photo of a person with a short haircut styled with playful, curly waves"
-    },
-    {
         "style_id": "ponytail_high_01",
         "name_ko": "하이 포니테일",
+        "category": "long",
         "description": "머리를 높게 묶어 경쾌하고 스포티한 느낌을 주는 스타일입니다.",
         "compose_prompt": "a photo of a person with their hair tied up in a high, sleek ponytail"
+    },
+    {
+        "style_id": "hippie_perm_01",
+        "name_ko": "히피펌",
+        "category": "long",
+        "description": "뿌리부터 꼬불꼬불한 컬이 들어간 자유롭고 개성 있는 스타일입니다.",
+        "compose_prompt": "a photo of a person with long hair styled in a hippie perm, with tight, bohemian curls starting from the roots"
+    },
+    {
+        "style_id": "grace_perm_01",
+        "name_ko": "그레이스펌",
+        "category": "long",
+        "description": "굵고 우아한 웨이브가 특징인 여신 머리 스타일입니다.",
+        "compose_prompt": "a photo of a person with long hair styled in big, elegant, flowing waves, often called a grace perm"
+    },
+    {
+        "style_id": "color_ash_gray_01",
+        "name_ko": "애쉬 그레이",
+        "category": "color",
+        "description": "신비롭고 차분한 느낌을 주는 회색빛 염색입니다.",
+        "compose_prompt": "a photo of a person with hair dyed in a cool, matte ash gray color"
+    },
+    {
+        "style_id": "color_rose_gold_01",
+        "name_ko": "로즈 골드",
+        "category": "color",
+        "description": "은은한 핑크빛이 감도는 금발로, 화사하고 사랑스러운 분위기를 줍니다.",
+        "compose_prompt": "a photo of a person with hair dyed in a soft, metallic rose gold color"
+    },
+    {
+        "style_id": "color_midnight_blue_01",
+        "name_ko": "미드나잇 블루",
+        "category": "color",
+        "description": "밤하늘처럼 깊고 푸른 색감으로, 차분하면서도 오묘한 매력을 줍니다.",
+        "compose_prompt": "a photo of a person with hair dyed in a deep, dark midnight blue color"
+    },
+    {
+        "style_id": "color_kotori_beige_01",
+        "name_ko": "코토리 베이지",
+        "category": "color",
+        "description": "부드러운 밀크티 색상으로, 얼굴을 환하게 밝혀주는 인기 컬러입니다.",
+        "compose_prompt": "a photo of a person with hair dyed in a soft, light beige color, resembling milk tea"
     }
 ]

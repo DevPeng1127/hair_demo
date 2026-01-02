@@ -13,9 +13,11 @@ COMMON_INSTRUCTIONS = """
 1.  Do NOT change the person's facial features, skin tone, expression, gaze, or perceived age.
 2.  Do NOT change the background, clothing, or any accessories (e.g., glasses, earrings).
 3.  Maintain the original lighting, color tone, and camera angle as much as possible.
-4.  ONLY change the hairstyle.
+4.  ONLY change the hairstyle as described.
 5.  Do NOT excessively alter the forehead or hairline.
 6.  The result should look like a natural salon finish, minimizing any synthetic appearance.
+7.  **CRITICAL: OUTPUT AN IMAGE ONLY. DO NOT RETURN TEXT.**
+8.  If you cannot generate an image, return an error.
 
 **Note on Watermarks**: The generated image may contain a SynthID watermark.
 """
@@ -34,55 +36,42 @@ def generate_image_with_gemini(image_id: str, style_prompt: str) -> str:
         # Initialize the client with the API key from settings
         client = genai.Client(api_key=settings.GEMINI_API_KEY)
         img = Image.open(original_image_path)
-        full_prompt = f"{style_prompt}\n\n{COMMON_INSTRUCTIONS}"
 
+        # Strengthen the prompt to enforce image generation
+        full_prompt = (
+            f"CHANGE THE HAIRSTYLE of the person in the image to: {style_prompt}.\n"
+            f"{COMMON_INSTRUCTIONS}\n"
+            "Generate a high-quality photo result."
+        )
+
+        # Attempt to use the configured model without forcing mime_type
         response = client.models.generate_content(
             model=settings.GEMINI_MODEL_ID,
             contents=[full_prompt, img]
         )
         
-        # The response structure is candidates -> content -> parts -> inline_data (or similar depending on SDK version)
-        # For google-genai SDK, we check for candidates and parts.
-        if not response.candidates or not response.candidates[0].content.parts:
-             raise ValueError("Invalid response from Gemini API: No content found.")
+        # Check response
+        if not response.candidates:
+             raise ValueError("Invalid response from Gemini API: No candidates found.")
 
-        # Assuming the first part contains the image bytes if generated
-        # Note: The SDK structure might vary. Typically for image generation, it returns bytes.
-        # However, generate_content is usually for text/multimodal input -> text output.
-        # If using Imagen (image generation), the method might be different or the model returns an image.
-        # Based on the original code, it expects `data` in parts.
+        # Try to extract image data
+        generated_image_data = None
 
-        # Let's try to extract image bytes. The previous code accessed .data
-        # With google-genai SDK, if it returns an image, it might be in a specific format.
-        # But since we are using a multimodal model (gemini-2.5-flash...), it likely returns text or image.
-        # If the model generates an image, it might be embedded.
+        # Check for inline data (image)
+        for part in response.candidates[0].content.parts:
+            if hasattr(part, 'inline_data') and part.inline_data:
+                generated_image_data = part.inline_data.data
+                break
 
-        # For safety, let's assume the previous logic was trying to get bytes.
-        # In the new SDK, we need to be careful.
-        # If the model returns an image, it is often in `inline_data`.
+        if not generated_image_data:
+             # If no image found, check if there is text explaining why
+             text_content = ""
+             for part in response.candidates[0].content.parts:
+                 if hasattr(part, 'text') and part.text:
+                     text_content += part.text
 
-        # Let's stick to the original logic's intent but fix the import.
-        # The original code: response.candidates[0].content.parts[0].data
-
-        # In the new google-genai SDK:
-        # response.candidates[0].content.parts[0].inline_data.data (bytes)
-        # OR if it's text: response.text
-
-        # Since this is an image generation request (implied by the function name),
-        # but using a Gemini model (which is usually text/multimodal-to-text),
-        # unless it's an Imagen model or Gemini with image output capability.
-        # Assuming the user knows the model returns an image.
-
-        # We will try to get the bytes.
-        part = response.candidates[0].content.parts[0]
-        if hasattr(part, 'inline_data') and part.inline_data:
-            generated_image_data = part.inline_data.data
-        elif hasattr(part, 'text'):
-             # If it returned text instead of an image, that's an issue for this function.
-             raise ValueError(f"Gemini returned text instead of image: {part.text}")
-        else:
-             # Fallback or error
-             raise ValueError("Gemini response did not contain expected image data.")
+             # Log the text response for debugging but raise error to trigger fallback
+             raise ValueError(f"Gemini returned text instead of image: {text_content[:100]}...")
 
         result_id, result_path = file_service.save_result_image(generated_image_data)
         data_service.store_result_path(result_id, result_path)
@@ -91,7 +80,8 @@ def generate_image_with_gemini(image_id: str, style_prompt: str) -> str:
         return result_id
 
     except Exception as e:
-        logging.error(f"Gemini API call failed: {e}", exc_info=True)
+        logging.error(f"Gemini API call failed: {e}")
+        # Fallback: Copy original image
         result_id, result_path = file_service.copy_to_result(original_image_path)
         data_service.store_result_path(result_id, result_path)
         return result_id

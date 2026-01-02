@@ -40,6 +40,15 @@ def consult_hair(request: ConsultRequest):
     # Fallback name if style not found (should not happen usually)
     style_name = style_obj["name_ko"] if style_obj else recommended_id
 
+    # Replace all style IDs in the text with their Korean names
+    all_styles = style_service.get_all_styles()
+    for style in all_styles:
+        # Replace 'style_id' with 'name_ko'
+        # Also handle cases where ID might be quoted or not
+        text = text.replace(f"'{style['style_id']}'", style['name_ko'])
+        text = text.replace(f'"{style["style_id"]}"', style['name_ko'])
+        text = text.replace(style['style_id'], style['name_ko'])
+
     # Store the consultation result
     data_service.store_consultation(
         image_id=request.image_id,
