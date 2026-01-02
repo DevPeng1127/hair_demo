@@ -1,13 +1,13 @@
 import axios from 'axios';
 
 const client = axios.create({
-    baseURL: 'http://localhost:8000',
+    baseURL: '/api', // Proxy will handle this to http://localhost:8000/api
 });
 
 export const uploadImage = (file: File) => {
     const formData = new FormData();
     formData.append('file', file);
-    return client.post('/api/upload', formData, {
+    return client.post('/upload', formData, {
         headers: {
             'Content-Type': 'multipart/form-data',
         },
@@ -15,15 +15,15 @@ export const uploadImage = (file: File) => {
 };
 
 export const consultStyle = (imageId: string) => {
-    return client.post('/api/consult', { image_id: imageId });
+    return client.post('/consult', { image_id: imageId });
 };
 
 export const composeImage = (imageId: string, styleId: string) => {
-    return client.post('/api/compose', { image_id: imageId, style_id: styleId });
+    return client.post('/compose', { image_id: imageId, style_id: styleId });
 };
 
 export const getStyles = () => {
-    return client.get('/api/styles');
+    return client.get('/styles');
 };
 
 export default client;

@@ -3,11 +3,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api import upload, consult, generate, result
 from app.core.config import settings
 
+
+
 app = FastAPI(title=settings.PROJECT_NAME)
 
 # CORS settings
+# Allow all origins for local development sharing
 origins = [
-    "http://localhost:5173",
+    "*",
 ]
 
 app.add_middleware(

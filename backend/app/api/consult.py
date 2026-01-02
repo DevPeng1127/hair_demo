@@ -10,6 +10,7 @@ class ConsultRequest(BaseModel):
 
 class ConsultResponse(BaseModel):
     recommended_style_id: str
+    recommended_style_name: str  # Added field for Korean name
     consultation_text: str
 
 @router.post("/consult", response_model=ConsultResponse)
@@ -34,6 +35,11 @@ def consult_hair(request: ConsultRequest):
     recommended_id = consultation_result["recommended_style_id"]
     text = consultation_result["consultation_text"]
 
+    # Get the style object to retrieve the Korean name
+    style_obj = style_service.get_style_by_id(recommended_id)
+    # Fallback name if style not found (should not happen usually)
+    style_name = style_obj["name_ko"] if style_obj else recommended_id
+
     # Store the consultation result
     data_service.store_consultation(
         image_id=request.image_id,
@@ -43,5 +49,6 @@ def consult_hair(request: ConsultRequest):
 
     return ConsultResponse(
         recommended_style_id=recommended_id,
+        recommended_style_name=style_name,
         consultation_text=text,
     )

@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     GEMINI_MODEL_ID: str = "gemini-2.5-flash-image-preview"
 
     class Config:
-        env_file = ".env"
+        env_file = "app/.env"
         extra = "ignore"
 
 settings = Settings()

@@ -14,6 +14,7 @@ interface Style {
 
 interface Consultation {
     recommended_style_id: string;
+    recommended_style_name: string; // Added field
     consultation_text: string;
 }
 
@@ -146,8 +147,11 @@ export const UploadPage: React.FC = () => {
             {consultation && (
                 <div className="card">
                     <h2>3. 스타일 선택 및 생성</h2>
-                    <div className="consultation-text">
-                        <p>{consultation.consultation_text}</p>
+                    <div className="consultation-result">
+                        <h3>추천 스타일: <span className="highlight">{consultation.recommended_style_name}</span></h3>
+                        <div className="consultation-text">
+                            <p>{consultation.consultation_text}</p>
+                        </div>
                     </div>
                     
                     <div className="style-selector">
