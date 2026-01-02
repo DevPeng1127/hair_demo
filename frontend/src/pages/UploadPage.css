@@ -136,8 +136,8 @@ button:disabled {
 }
 
 .style-selector {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Fixed 3 columns */
     gap: 1rem;
     margin-top: 1rem;
 }
@@ -149,9 +149,12 @@ button:disabled {
     cursor: pointer;
     transition: all 0.2s;
     position: relative;
-    flex-grow: 1;
-    min-width: 120px; /* Ensure cards don't get too small */
     text-align: center;
+    display: flex;
+    align_items: center;
+    justify-content: center;
+    min-height: 60px; /* Increased height slightly */
+    word-break: keep-all; /* Prevent breaking words in Korean */
 }
 
 .style-card:hover {
@@ -181,4 +184,12 @@ button:disabled {
     font-size: 0.7rem;
     font-weight: bold;
     box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+/* Responsive adjustment for very small screens */
+@media (max-width: 480px) {
+    .style-selector {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on mobile */
+    }
 }

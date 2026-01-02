@@ -37,6 +37,20 @@ def generate_image_with_gemini(image_id: str, style_prompt: str) -> str:
         client = genai.Client(api_key=settings.GEMINI_API_KEY)
         img = Image.open(original_image_path)
 
+        # Handle transparency (Alpha channel)
+        # If the image has an alpha channel (RGBA), composite it over a white background
+        if img.mode in ('RGBA', 'LA') or (img.mode == 'P' and 'transparency' in img.info):
+            # Create a white background image
+            background = Image.new('RGB', img.size, (255, 255, 255))
+            # Paste the image on top of the background using the alpha channel as mask
+            if img.mode == 'P':
+                img = img.convert('RGBA')
+            background.paste(img, mask=img.split()[3]) # 3 is the alpha channel
+            img = background
+        elif img.mode != 'RGB':
+            # Convert other modes (like CMYK) to RGB
+            img = img.convert('RGB')
+
         # Strengthen the prompt to enforce image generation
         full_prompt = (
             f"CHANGE THE HAIRSTYLE of the person in the image to: {style_prompt}.\n"
